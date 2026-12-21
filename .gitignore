@@ -1,0 +1,11 @@
+# Runtime artifacts and logs
+*.log
+*.pid
+*.out
+*.tmp
+admute.stop
+
+# Local launcher and personal config overrides
+scrcpy-console.bat
+connect_stb.bat
+ad_patterns.local
