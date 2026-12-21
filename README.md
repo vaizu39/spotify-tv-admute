@@ -37,6 +37,20 @@ A lightweight POSIX shell script that runs directly on an Android TV / STB (`she
 - `CAPTURE_ADS` — `1` (default) to log unique metadata changes to `tracks.log`, `0` to disable.
 - `POLL`, `CLEAR_NEEDED`, `FADE_STEPS`, `FADE_DELAY` — Polling interval, unmute debounce count, and fade-in tuning.
 
+## Uninstall
+
+1. Stop the daemon cleanly (restores saved volume and removes `admute.pid`):
+   ```sh
+   adb shell touch /data/local/tmp/admute.stop
+   ```
+2. Verify no leftover process is active; if a PID remains stuck, terminate it manually (kill <PID> or kill -9 <PID>).
+
+3. Remove the script, logs, and control files from the STB:
+   ```sh
+   adb shell "rm -f /data/local/tmp/admute.sh /data/local/tmp/admute.pid /data/local/tmp/admute.stop /data/local/tmp/admute.log /data/local/tmp/tracks.log /data/local/tmp/admute.out"
+   ```
+4. If you target a specific device/STB, add -s <STB_IP:PORT> to adb, and remove or comment out any admute hooks in your local scrcpy-console.bat.
+
 ## Notes & Limitations
 
 - **Dynamic sponsors:** Third-party sponsor ads may not include `, Spotify, ` in metadata; use `tracks.log` to inspect candidates and add patterns locally.
