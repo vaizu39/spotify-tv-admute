@@ -1,0 +1,6 @@
+# Pola iklan tambahan. Satu pola per baris, baris diawali # diabaikan.
+# Pola default ", Spotify," sudah ada di AD_PATTERNS.
+, Spotify,
+
+# Sponsor
+Green SM Indonesia

@@ -16,7 +16,7 @@ LOG=${LOG:-$DIR/admute.log}
 TRACKLOG=${TRACKLOG:-$DIR/tracks.log}
 CAPTURE_ADS=${CAPTURE_ADS:-1}         # 1 = record unique metadata changes, 0 = disabled
 AD_PATTERNS=${AD_PATTERNS:-", Spotify, "}
-AD_PATTERNS_FILE=${AD_PATTERNS_FILE:-} # optional: one pattern per line (# comments ignored)
+AD_PATTERNS_FILE=${AD_PATTERNS_FILE:-$DIR/ad_patterns.txt} # default: daftar sponsor di /data/local/tmp
 
 if [ "$METHOD" = "media" ]; then
   FADE_STEPS=2
